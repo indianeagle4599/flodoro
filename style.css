@@ -13,7 +13,6 @@
   --font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --color-primary: #fff;
   --color-secondary: #d1d5db;
-  --about-bg: #2c2048;
   --color-accent: #3b82f6;
   --color-danger: #ef4444;
   --color-bg-overlay: rgba(0, 0, 0, 0.35);
@@ -178,43 +177,36 @@ html::-webkit-scrollbar {
   color: var(--color-primary);
 }
 
-/* Same type size and colour as .site-credit. Sits after the full-screen app. */
+/* About dialog: panel look comes from the shared rules below; undo the centred modal default. */
 .app-about {
-  box-sizing: border-box;
+  left: auto;
+  bottom: auto;
   margin: 0;
-  padding: 1.15rem 1.25rem 1.6rem;
-  text-align: center;
-  color: var(--color-secondary);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  background: var(--about-bg);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
-.app-about p {
-  max-width: 40rem;
-  margin: 0 auto;
+.app-about::backdrop {
+  background: transparent;
 }
 
-.app-about h2 {
-  margin: 1rem auto 0.4rem;
-  font-size: 0.95rem;
+.app-about p,
+.app-about h3,
+.app-about ul {
+  margin: 0 0 0.75rem;
 }
 
 .app-about ul {
-  width: fit-content;
-  max-width: 40rem;
-  margin: 0 auto 1rem;
   padding-left: 1.2rem;
-  text-align: left;
+}
+
+.app-about li + li {
+  margin-top: 0.3rem;
 }
 
 .app-about a {
   color: inherit;
   text-underline-offset: 0.15em;
-}
-
-.app-about a:hover {
-  color: var(--color-primary);
 }
 
 /* Header buttons container groups tasks, history and settings icons */
@@ -439,6 +431,7 @@ html::-webkit-scrollbar {
 .tasks-panel,
 .history-panel,
 .audio-panel,
+.app-about,
 .stats-panel,
 .notification-panel,
 .playlist-panel {
@@ -468,6 +461,7 @@ html::-webkit-scrollbar {
 .tasks-panel,
 .history-panel,
 .audio-panel,
+.app-about,
 .stats-panel,
 .notification-panel,
 .playlist-panel {
@@ -1338,6 +1332,7 @@ html::-webkit-scrollbar {
 .history-actions,
 .audio-actions,
 .stats-actions,
+.app-about-actions,
 .settings-actions {
   margin-top: 1rem;
   display: flex;
@@ -1587,6 +1582,7 @@ html::-webkit-scrollbar {
   .tasks-panel,
   .history-panel,
   .audio-panel,
+  .app-about,
   .stats-panel,
   .notification-panel,
   .playlist-panel {
@@ -1618,6 +1614,7 @@ html::-webkit-scrollbar {
   .tasks-panel,
   .history-panel,
   .audio-panel,
+  .app-about,
   .stats-panel,
   .notification-panel,
   .playlist-panel {

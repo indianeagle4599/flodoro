@@ -97,6 +97,7 @@
 
 <body>
   <noscript>
+    <style>.app-about { display: block; position: static; margin: 1rem auto; } .app-about form, #about-button { display: none; }</style>
     <p class="noscript-notice">Flodoro is a free Pomodoro timer and task manager that runs in your browser. JavaScript is required for the timer; see the <a href="index.html.md">page summary</a> or <a href="https://github.com/indianeagle4599/flodoro">repository</a>.</p>
   </noscript>
 
@@ -126,6 +127,7 @@
         </div>
       </div>
       <div class="header-tray">
+        <button id="about-button" class="icon-button" aria-label="About Flodoro" title="About Flodoro" aria-haspopup="dialog">ℹ️</button>
         <button id="tasks-button" class="icon-button" aria-label="Tasks" title="Tasks">📋</button>
         <button id="history-button" class="icon-button" aria-label="History" title="History">📊</button>
         <button id="stats-button" class="icon-button" aria-label="Statistics" title="Statistics">📈</button>
@@ -351,9 +353,10 @@
     </div>
     <footer class="site-credit">Built by <a href="https://hiteshgoyal.me/">Hitesh Goyal</a> · <a href="https://hiteshgoyal.me/projects/flodoro/">Why I built it and how it works</a></footer>
   </div>
-  <section class="app-about" aria-label="About Flodoro">
+  <dialog id="about-dialog" class="app-about" aria-labelledby="about-title" closedby="any" autofocus>
+    <h2 id="about-title" class="panel-title">About Flodoro</h2>
     <p>Flodoro is a free Pomodoro timer that plays music from your own folders. You also get a task list and session history, with no sign-up.</p>
-    <h2>How it works</h2>
+    <h3>How it works</h3>
     <ul>
       <li>Set your own work and break lengths in Settings, then press start.</li>
       <li>Need a little longer? Postpone a break once to keep working.</li>
@@ -361,7 +364,10 @@
       <li>Keep a task list and look back at your history and stats, saved in your browser.</li>
     </ul>
     <p>Sometimes typed as Flomodoro, Floro or Florodo. Made by <a href="https://hiteshgoyal.me/">Hitesh Goyal</a>.</p>
-  </section>
+    <form method="dialog" class="app-about-actions">
+      <button class="control-button">Close</button>
+    </form>
+  </dialog>
   <audio id="audio-player" preload="none"></audio>
   <script src="app.js" defer></script>
   <script data-goatcounter="https://hitesh-pomodoro.goatcounter.com/count"
