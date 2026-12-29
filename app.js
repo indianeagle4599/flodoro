@@ -146,6 +146,7 @@
   const audioSettingsButtonEl = document.getElementById('audio-settings-button');
   const audioPanelEl = document.getElementById('audio-panel');
   const closeAudioEl = document.getElementById('close-audio');
+  const aboutDialogEl = document.getElementById('about-dialog');
   const statsButtonEl = document.getElementById('stats-button');
   const statsPanelEl = document.getElementById('stats-panel');
   const closeStatsEl = document.getElementById('close-stats');
@@ -2830,7 +2831,7 @@
   function handleKeydown(e) {
     const tag = e.target.tagName.toLowerCase();
     // Avoid interfering with input fields
-    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (tag === 'input' || tag === 'select' || tag === 'textarea' || aboutDialogEl.open) return;
     switch (e.key) {
       case ' ':
         e.preventDefault();
@@ -3077,6 +3078,11 @@
     // Audio settings button and close button
     if (audioSettingsButtonEl) audioSettingsButtonEl.addEventListener('click', openAudio);
     if (closeAudioEl) closeAudioEl.addEventListener('click', closeAudio);
+    // About dialog: native Esc and Close handling
+    document.getElementById('about-button').addEventListener('click', () => {
+      PANELS.forEach((_, k) => hidePanel(k));
+      aboutDialogEl.showModal();
+    });
     // Stats button and close button
     if (statsButtonEl) statsButtonEl.addEventListener('click', openStats);
     if (closeStatsEl) closeStatsEl.addEventListener('click', closeStats);
