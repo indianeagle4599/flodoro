@@ -2779,7 +2779,7 @@
         const durationSeconds = totalSeconds % 60;
         const durationStr = `${durationMinutes}:${String(durationSeconds).padStart(2, '0')}`;
         const type = typeof item.type === 'string' ? item.type : 'Session';
-        appendHistoryCells(li, type, `${startStr}–${endStr} (${durationStr})`);
+        appendHistoryCells(li, type, `${startStr} - ${endStr} (${durationStr})`);
       }
       historyListEl.appendChild(li);
     });
