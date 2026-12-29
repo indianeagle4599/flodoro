@@ -195,8 +195,17 @@ html::-webkit-scrollbar {
   margin: 0 auto;
 }
 
-.app-about p + p {
-  margin-top: 0.55rem;
+.app-about h2 {
+  margin: 1rem auto 0.4rem;
+  font-size: 0.95rem;
+}
+
+.app-about ul {
+  width: fit-content;
+  max-width: 40rem;
+  margin: 0 auto 1rem;
+  padding-left: 1.2rem;
+  text-align: left;
 }
 
 .app-about a {
