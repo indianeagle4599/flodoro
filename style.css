@@ -168,6 +168,10 @@ html::-webkit-scrollbar {
   line-height: 1.2;
 }
 
+.site-credit .copyright {
+  display: block;
+}
+
 .site-credit a {
   color: inherit;
   text-underline-offset: 0.15em;
